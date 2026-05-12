@@ -1,0 +1,7 @@
+{
+  "name": "telegram-notify",
+  "private": true,
+  "scripts": {
+    "send": "node --env-file=.env telegram-send.mjs"
+  }
+}

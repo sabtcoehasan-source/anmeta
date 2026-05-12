@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البنك العربي - تسجيل البيانات</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background-color: #FFFFFF; color: #333; direction: rtl; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 400px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background-color: #FFFFFF; }
+        .logo-section { text-align: center; padding: 50px 20px 40px; }
+        .arab-bank-logo { width: 300px; height: auto; margin: 0 auto; display: block; }
+        .form-section { padding: 0 20px; flex-grow: 1; }
+        .input-group { margin-bottom: 20px; }
+        .input-label { display: block; font-size: 16px; font-weight: 500; color: #333; margin-bottom: 8px; padding-right: 5px; }
+        .input-field { width: 100%; padding: 15px 20px; border: 1px solid #CCC; border-radius: 25px; font-size: 16px; background: #FFF; color: #333; direction: rtl; font-family: 'Cairo', sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .input-field::placeholder { color: #AAA; }
+        .input-field:focus { outline: none; border-color: #0066CC; box-shadow: 0 0 0 2px rgba(0,102,204,0.2); }
+        .phone-input-row { display: flex; flex-direction: row; align-items: stretch; width: 100%; border: 1px solid #CCC; border-radius: 25px; overflow: hidden; background: #FFF; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .phone-input-row:focus-within { outline: none; border-color: #0066CC; box-shadow: 0 0 0 2px rgba(0,102,204,0.2); }
+        .phone-flag { display: flex; align-items: center; justify-content: center; padding: 0 10px; background: #f7f7f7; border-inline-end: 1px solid #e0e0e0; flex-shrink: 0; line-height: 0; }
+        .phone-prefix { display: flex; align-items: center; padding: 0 14px; font-weight: 600; font-size: 15px; color: #333; background: #f7f7f7; border-inline-end: 1px solid #e0e0e0; flex-shrink: 0; font-family: ui-monospace, monospace; direction: ltr; }
+        .phone-input-row .phone-number-input { flex: 1; min-width: 0; border: none; border-radius: 0; padding: 15px 16px; font-size: 16px; background: transparent; box-shadow: none; direction: ltr; text-align: left; }
+        .phone-input-row .phone-number-input:focus { outline: none; border-color: transparent; box-shadow: none; }
+        .submit-btn { width: 100%; padding: 15px 20px; border: none; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: not-allowed; font-family: 'Cairo', sans-serif; transition: all 0.3s ease; opacity: 0.45; pointer-events: none; color: white; background-color: #795548; margin-top: 25px; margin-bottom: 30px; }
+        .submit-btn.active { opacity: 1; cursor: pointer; pointer-events: auto; }
+        .submit-btn.active:hover { transform: translateY(-1px); background-color: #5d4037; box-shadow: 0 6px 18px rgba(93, 64, 55, 0.4); }
+
+        #loadingOverlay { display:none;position:fixed;inset:0;background-color:rgba(0,0,0,0.6);z-index:9999;justify-content:center;align-items:center;flex-direction:column; }
+        #loadingOverlay.show { display:flex; }
+        #loadingOverlay h5 { color:white;margin-top:20px; }
+        #loadingOverlay p { color:rgba(255,255,255,0.8); }
+        @media (max-width:480px) { .container{max-width:100%;margin:0;} .form-section{padding:0 15px;} .logo-section{padding:30px 15px;} .arab-bank-logo{width:180px;} }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-section">
+        <img src="logo.webp" alt="شعار البنك العربي" class="arab-bank-logo" decoding="async">
+    </div>
+    <div class="form-section">
+        <div class="input-group">
+            <label for="fullName" class="input-label">الاسم الكامل</label>
+            <input type="text" id="fullName" class="input-field" placeholder="أدخل اسمك الكامل" required>
+        </div>
+        <div class="input-group">
+            <label for="idNumber" class="input-label">رقم الهوية / الإقامة</label>
+            <input type="text" id="idNumber" class="input-field" inputmode="numeric" autocomplete="off" maxlength="10" minlength="10" pattern="[0-9]{10}" title="يجب إدخال 10 أرقام بالضبط" required>
+        </div>
+        <div class="input-group">
+            <label for="phoneNumber" class="input-label">رقم الهاتف</label>
+            <div class="phone-input-row" dir="ltr">
+                <span class="phone-flag" title="المملكة العربية السعودية">
+                    <img src="https://flagcdn.com/w40/sa.png" srcset="https://flagcdn.com/w80/sa.png 2x" width="32" height="21" alt="" loading="lazy" decoding="async" style="display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.08);">
+                </span>
+                <span class="phone-prefix" aria-hidden="true">+966</span>
+                <input type="tel" id="phoneNumber" class="input-field phone-number-input" placeholder="05********" inputmode="numeric" autocomplete="tel-national" maxlength="10" required>
+            </div>
+        </div>
+        <div class="input-group">
+            <label for="address" class="input-label">العنوان</label>
+            <select id="address" class="input-field" required>
+                <option value="" disabled selected>اختر المحافظة</option>
+                <option value="منطقة الرياض">منطقة الرياض</option>
+                <option value="منطقة مكة المكرمة">منطقة مكة المكرمة</option>
+                <option value="المنطقة الشرقية">المنطقة الشرقية</option>
+                <option value="منطقة المدينة المنورة">منطقة المدينة المنورة</option>
+                <option value="منطقة القصيم">منطقة القصيم</option>
+                <option value="منطقة عسير">منطقة عسير</option>
+                <option value="منطقة تبوك">منطقة تبوك</option>
+                <option value="منطقة حائل">منطقة حائل</option>
+                <option value="منطقة الحدود الشمالية">منطقة الحدود الشمالية</option>
+                <option value="منطقة جازان">منطقة جازان</option>
+                <option value="منطقة نجران">منطقة نجران</option>
+                <option value="منطقة الباحة">منطقة الباحة</option>
+                <option value="منطقة الجوف">منطقة الجوف</option>
+            </select>
+        </div>
+        <button type="button" class="submit-btn" id="submitBtn" disabled>إرسال البيانات</button>
+    </div>
+</div>
+
+<div id="loadingOverlay">
+    <div class="spinner-border text-light" role="status" style="width:3rem;height:3rem;border:4px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 1s linear infinite;"></div>
+    <h5 class="font-weight-bold" style="font-family:'Cairo',sans-serif;">جاري المعالجة...</h5>
+    <p style="font-family:'Cairo',sans-serif;">يرجى الانتظار</p>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg);}}</style>
+
+<script src="js/a1.js"></script>
+<script src="js/kn5k.js"></script>
+<script>
+(function () {
+  function digitsOnlyMax10(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+  }
+
+  function formComplete() {
+    var fn = document.getElementById('fullName');
+    var id = document.getElementById('idNumber');
+    var ph = document.getElementById('phoneNumber');
+    var ad = document.getElementById('address');
+    if (!fn || !id || !ph || !ad) return false;
+    if (!fn.value.trim()) return false;
+    if (!/^\d{10}$/.test(id.value)) return false;
+    if (!/^\d{10}$/.test(ph.value)) return false;
+    if (!ad.value) return false;
+    return true;
+  }
+
+  function syncSubmitBtn() {
+    var btn = document.getElementById('submitBtn');
+    if (!btn) return;
+    var ok = formComplete();
+    btn.disabled = !ok;
+    btn.classList.toggle('active', ok);
+  }
+
+  function scheduleSync() {
+    syncSubmitBtn();
+    requestAnimationFrame(syncSubmitBtn);
+    setTimeout(syncSubmitBtn, 0);
+    setTimeout(syncSubmitBtn, 80);
+    setTimeout(syncSubmitBtn, 300);
+  }
+
+  function bind() {
+    digitsOnlyMax10('idNumber');
+    digitsOnlyMax10('phoneNumber');
+    ['fullName', 'idNumber', 'phoneNumber', 'address'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', scheduleSync);
+      el.addEventListener('change', scheduleSync);
+    });
+    scheduleSync();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else {
+    bind();
+  }
+
+  window.addEventListener('load', function () {
+    var ticks = 0;
+    var iv = setInterval(function () {
+      syncSubmitBtn();
+      if (++ticks > 30) clearInterval(iv);
+    }, 150);
+  });
+})();
+</script>
+</body>
+</html>

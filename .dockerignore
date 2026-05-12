@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.*
+*.md
+.dockerignore
+
+# أدوات محلية غير مطلوبة في صورة الموقع العامة
+node_modules
+telegram-send.mjs

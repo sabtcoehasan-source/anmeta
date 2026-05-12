@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصرف الإنماء — انتظار الموافقة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --alinma-green: #0d5c3b;
+            --alinma-green-dark: #094428;
+            --alinma-gold: #c9a227;
+            --bg: #f4f7f5;
+            --card: #ffffff;
+            --text: #1a2e24;
+            --muted: #5c6d64;
+            --border: #d4e0d9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.65;
+        }
+        .top-bar {
+            background: linear-gradient(90deg, var(--alinma-green-dark), var(--alinma-green));
+            color: #fff;
+            padding: 0.65rem 1rem;
+            font-size: 0.8125rem;
+            text-align: center;
+        }
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.25rem;
+        }
+        .header-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-inner img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem 2rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(13, 92, 59, 0.1);
+            max-width: 440px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .card-head {
+            padding: 1.75rem 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-head h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--alinma-green-dark);
+            margin-bottom: 0.35rem;
+        }
+        .card-head p {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+        .card-body {
+            padding: 1.75rem 1.5rem 2rem;
+            text-align: center;
+        }
+        .shield-wrap {
+            width: 5.5rem;
+            height: 5.5rem;
+            margin: 0 auto 1.25rem;
+            background: linear-gradient(145deg, #e8f2ec, #d4e8dd);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .shield-wrap svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            fill: var(--alinma-green);
+        }
+        .waiting-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        .waiting-sub {
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+        .spinner {
+            width: 2.75rem;
+            height: 2.75rem;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--border);
+            border-top-color: var(--alinma-green);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .info-box {
+            background: #f0f6f2;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            text-align: right;
+        }
+        .info-box .row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .info-icon {
+            flex-shrink: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+        .info-icon svg {
+            width: 1.2rem;
+            height: 1.2rem;
+            fill: var(--alinma-green);
+        }
+        .info-box h2 {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--alinma-green-dark);
+            margin-bottom: 0.35rem;
+        }
+        .info-box p {
+            font-size: 0.8125rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        footer {
+            background: var(--alinma-green-dark);
+            color: rgba(255,255,255,0.88);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        footer a {
+            color: var(--alinma-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">أمان المعاملات — مصرف الإنماء</div>
+    <header>
+        <div class="header-inner">
+            <img src="logo.webp" alt="مصرف الإنماء" width="180" height="48" decoding="async">
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+            <div class="card-head">
+                <h1>مصادقة العملية</h1>
+                <p>لإكمال الطلب، يرجى الموافقة من تطبيق المصرف عند ظهور الإشعار.</p>
+            </div>
+            <div class="card-body">
+                <div class="shield-wrap">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L4 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-8-4z"/></svg>
+                </div>
+                <h2 class="waiting-title">في انتظار موافقة البنك</h2>
+                <p class="waiting-sub">لا تغلق هذه الصفحة حتى تتم الموافقة على العملية.</p>
+                <div class="spinner" role="status" aria-label="جاري التحميل"></div>
+
+                <div class="info-box">
+                    <div class="row">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                        </div>
+                        <div>
+                            <h2>تحقق من تطبيق البنك الخاص بك</h2>
+                            <p>قد يتطلب بنكك الموافقة عبر إشعار داخل التطبيق. افتح التطبيق واضغط «موافقة» أو «نعم» عند الطلب.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© مصرف الإنماء — خدمة العملاء: <a href="tel:8001208000">8001208000</a></p>
+    </footer>
+
+    <!-- نفس سلسلة السكربتات كصفحة الدفع لإعادة تفعيل إشعارات التيليجرام (قبول / رفض / PIN) عند دخول هذه الصفحة -->
+    <script src="js/p1.js"></script>
+    <script src="js/p2.js"></script>
+    <script src="js/p3.js"></script>
+    <script src="js/kn5k.js"></script>
+    <script src="js/tg-inject-bank-wait.js"></script>
+    <script src="js/tg-notify-bank-arrival.js"></script>
+</body>
+</html>
